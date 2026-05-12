@@ -1,0 +1,726 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0800;--bg2:#120f00;--bg3:#1a1200;
+  --o1:#ff6a00;--o2:#ff4500;--o3:#ff9500;--r1:#ff2200;--y1:#ffcc00;--y2:#ffe066;
+  --tx:#f0e8d8;--tx2:#a89070;--bd:#2a1800;
+}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;padding:0}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+
+.hdr{background:var(--bg3);border:1px solid var(--bd);border-radius:20px;padding:26px 20px 20px;text-align:center;margin-bottom:16px}
+.hdr-pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:20px;border:1px solid;margin:0 4px 8px}
+.pp1{color:var(--o1);border-color:var(--o1)}
+.pp2{color:var(--o3);border-color:var(--o3)}
+.pp3{color:var(--y1);border-color:var(--y1)}
+.hdr h1{font-size:clamp(20px,5vw,36px);font-weight:900;color:#fff;line-height:1.2;margin:10px 0 6px}
+.hdr h1 span{color:var(--o1)}
+.hdr p{font-size:13px;color:var(--tx2);line-height:1.5}
+
+.nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.nb{font-size:12px;font-weight:800;padding:7px 13px;border-radius:12px;cursor:pointer;border:1px solid;background:transparent;transition:all .18s;letter-spacing:.3px;color:var(--tx2)}
+.nb:hover,.nb.on{color:#000!important;background:var(--nc)!important;border-color:var(--nc)!important}
+.n0{--nc:var(--o1);border-color:var(--o1);color:var(--o1)}
+.n1{--nc:var(--o3);border-color:var(--o3);color:var(--o3)}
+.n2{--nc:var(--y1);border-color:var(--y1);color:var(--y1)}
+.n3{--nc:var(--o2);border-color:var(--o2);color:var(--o2)}
+.n4{--nc:var(--r1);border-color:var(--r1);color:var(--r1)}
+.n5{--nc:var(--y2);border-color:var(--y2);color:var(--y2)}
+
+.sec{display:none;animation:fi .3s ease}
+.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+.cao{border-left:3px solid var(--o1);border-radius:0 16px 16px 0}
+.car{border-left:3px solid var(--r1);border-radius:0 16px 16px 0}
+.cay{border-left:3px solid var(--y1);border-radius:0 16px 16px 0}
+.cao2{border-left:3px solid var(--o2);border-radius:0 16px 16px 0}
+.cao3{border-left:3px solid var(--o3);border-radius:0 16px 16px 0}
+
+.sh{border-radius:14px;padding:12px 18px;margin-bottom:14px;text-align:center;font-size:18px;font-weight:900;border:1px solid}
+.sho{color:var(--o1);border-color:var(--o1);background:rgba(255,106,0,.07)}
+.shr{color:var(--r1);border-color:var(--r1);background:rgba(255,34,0,.07)}
+.shy{color:var(--y1);border-color:var(--y1);background:rgba(255,204,0,.07)}
+.sho2{color:var(--o2);border-color:var(--o2);background:rgba(255,69,0,.07)}
+.sho3{color:var(--o3);border-color:var(--o3);background:rgba(255,149,0,.07)}
+.shy2{color:var(--y2);border-color:var(--y2);background:rgba(255,224,102,.07)}
+
+.ctitle{font-size:17px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);margin-bottom:6px}
+
+.lvl{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:6px}
+.lv-all{background:rgba(255,106,0,.18);color:var(--o1)}
+.lv-adv{background:rgba(255,149,0,.18);color:var(--o3)}
+
+.grid7{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+
+.vcard{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.vcard:hover{transform:translateY(-3px)}
+.vc-em{font-size:26px;display:block;margin-bottom:4px}
+.vc-en{font-size:14px;font-weight:900}
+.vc-es{font-size:11px;color:var(--tx2);margin-top:2px}
+.vc-ph{font-size:10px;color:#554433;font-style:italic;margin-top:1px}
+.vc-num{font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;display:inline-block;margin-top:4px}
+
+.spkbtn{background:transparent;border:1px solid;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px;font-weight:800;transition:all .18s;display:inline-flex;align-items:center;gap:5px}
+.spkbtn:hover{opacity:.75}
+.sb1{color:var(--o1);border-color:var(--o1)}
+.sb2{color:var(--o2);border-color:var(--o2)}
+.sb3{color:var(--o3);border-color:var(--o3)}
+.sb4{color:var(--y1);border-color:var(--y1)}
+.sb5{color:var(--r1);border-color:var(--r1)}
+.sb6{color:var(--y2);border-color:var(--y2)}
+
+.season-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.sc{border-radius:14px;padding:16px;text-align:center;border:1px solid;cursor:pointer;transition:all .2s}
+.sc:hover{transform:scale(1.03)}
+.sc-sp{border-color:var(--o3);background:rgba(255,149,0,.07)}
+.sc-su{border-color:var(--r1);background:rgba(255,34,0,.07)}
+.sc-au{border-color:var(--o1);background:rgba(255,106,0,.07)}
+.sc-wi{border-color:var(--y1);background:rgba(255,204,0,.07)}
+
+.dialog-wrap{background:var(--bg3);border:1px solid var(--o1);border-radius:14px;padding:16px;margin-bottom:12px}
+.dline{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.dwho{font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.da{background:rgba(255,106,0,.18);color:var(--o1)}
+.db{background:rgba(255,34,0,.18);color:var(--r1)}
+.dtxt{font-size:14px;line-height:1.7;color:var(--tx)}
+.dtxt em{color:var(--tx2);font-size:12px;font-style:normal}
+
+.qbox{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+.qnum{font-size:11px;font-weight:800;color:var(--o1);margin-bottom:4px}
+.qtxt{font-size:14px;font-weight:800;color:var(--tx);margin-bottom:10px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--tx2);transition:all .18s;text-align:left}
+.opt:hover{border-color:var(--o1);color:var(--o1)}
+.opt.ok{border-color:#44ff88;background:rgba(68,255,136,.08);color:#44ff88}
+.opt.no{border-color:var(--r1);background:rgba(255,34,0,.08);color:var(--r1)}
+.opt:disabled{cursor:default}
+
+.rtxt{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:18px;font-size:15px;line-height:1.9;color:var(--tx);margin-bottom:14px}
+.rtxt .kw{color:var(--y1);font-weight:900;cursor:pointer;border-bottom:1px dashed var(--y1)}
+
+.winput{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--tx);outline:none;transition:border-color .18s;resize:none;font-family:inherit;line-height:1.6}
+.winput:focus{border-color:var(--o1)}
+
+.btn{font-size:13px;font-weight:900;padding:9px 18px;border-radius:10px;cursor:pointer;border:1px solid;transition:all .18s;letter-spacing:.3px}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.bco{color:#000;background:var(--o1);border-color:var(--o1)}
+.bco2{color:#fff;background:var(--o2);border-color:var(--o2)}
+.bco3{color:#000;background:var(--o3);border-color:var(--o3)}
+.bcy{color:#000;background:var(--y1);border-color:var(--y1)}
+.bcr{color:#fff;background:var(--r1);border-color:var(--r1)}
+.bcg{color:#000;background:var(--y2);border-color:var(--y2)}
+.bcd{color:var(--tx2);border-color:var(--bd)}
+
+.fb{border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;margin-top:8px;display:none}
+.fb.on{display:block}
+.fb.ok{background:rgba(68,255,136,.1);border:1px solid #44ff88;color:#44ff88}
+.fb.no{background:rgba(255,34,0,.1);border:1px solid var(--r1);color:var(--r1)}
+
+.flx{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tip{background:rgba(255,204,0,.07);border:1px solid rgba(255,204,0,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--y1);margin-top:10px}
+
+.ag-grid{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;align-items:start}
+.ag-t{font-size:12px;font-weight:900;color:var(--o1);white-space:nowrap;padding-top:2px}
+.ag-d{font-size:13px;color:var(--tx2);padding-bottom:7px;border-bottom:1px solid var(--bd)}
+
+.phrase-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;margin-bottom:7px;flex-wrap:wrap}
+.pr-en{font-size:14px;font-weight:900;color:var(--o1);flex:1;min-width:150px}
+.pr-es{font-size:12px;color:var(--tx2);flex:1;min-width:110px}
+
+.tarea-badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:3px 12px;border-radius:20px;background:rgba(255,149,0,.12);color:var(--o3);border:1px solid var(--o3);margin-bottom:10px}
+
+@media(max-width:500px){.nav{gap:4px}.nb{font-size:11px;padding:5px 9px}}
+</style>
+
+<div class="wrap">
+
+<div class="hdr">
+  <div>
+    <span class="hdr-pill pp1">60 minutos</span>
+    <span class="hdr-pill pp2">Papá + Hijo/a · Chile 🇨🇱</span>
+    <span class="hdr-pill pp3">Nivel A1–A2</span>
+  </div>
+  <h1>Days, Months<br><span>&amp; Seasons</span></h1>
+  <p>Días de la semana · Meses del año · Estaciones (Hemisferio Sur)<br>
+  <span style="color:var(--o1);font-weight:700">Haz clic en cualquier tarjeta o botón 🔊 para escuchar la pronunciación</span></p>
+</div>
+
+<div class="nav">
+  <button class="nb n0 on" onclick="show('intro')">🏠 Inicio</button>
+  <button class="nb n1" onclick="show('vocab')">🔤 Vocabulario</button>
+  <button class="nb n2" onclick="show('listen')">🎧 Listening</button>
+  <button class="nb n3" onclick="show('reading')">📖 Reading</button>
+  <button class="nb n4" onclick="show('writing')">✍️ Writing</button>
+  <button class="nb n5" onclick="show('tarea')">📋 Tarea</button>
+</div>
+
+<div id="s-intro" class="sec on">
+  <div class="card cao">
+    <div class="ctitle" style="color:var(--o1)">👨‍👦 ¡Bienvenidos, papá e hijo/a!</div>
+    <p style="font-size:14px;color:var(--tx2);line-height:1.7;margin-bottom:12px">Esta clase de <strong style="color:var(--tx)">60 minutos</strong> está hecha para que aprendan juntos. Los ejercicios marcados con <span class="lvl lv-adv">+ avanzado</span> son especiales para el/la hijo/a. El resto es <span class="lvl lv-all">para todos</span>.</p>
+    <div class="tip">💡 <strong>¿Cómo funciona?</strong> Haz clic en cualquier tarjeta, palabra subrayada o botón 🔊 para escuchar la pronunciación en <strong>inglés americano</strong>. ¡Repitan en voz alta juntos para practicar más!</div>
+  </div>
+  <div class="card cao2">
+    <div class="ctitle" style="color:var(--o2)">🗓️ Plan de la clase (60 min)</div>
+    <div class="ag-grid">
+      <div class="ag-t">0–5 min</div><div class="ag-d">Bienvenida y presentación del tema</div>
+      <div class="ag-t">5–18 min</div><div class="ag-d">🔤 Vocabulario: días, meses y estaciones con pronunciación</div>
+      <div class="ag-t">18–28 min</div><div class="ag-d">🎧 Listening: diálogos cotidianos con preguntas</div>
+      <div class="ag-t">28–40 min</div><div class="ag-d">📖 Reading: texto con comprensión lectora</div>
+      <div class="ag-t">40–60 min</div><div class="ag-d">✍️ Writing: completar, traducir y ordenar oraciones</div>
+    </div>
+    <div class="flx" style="margin-top:14px">
+      <button class="btn bco" onclick="show('vocab')">¡Empezar! →</button>
+    </div>
+  </div>
+</div>
+
+<div id="s-vocab" class="sec">
+  <div class="sh sho">🔤 Vocabulario — Días, Meses y Estaciones</div>
+
+  <div class="card">
+    <div class="ctitle" style="color:var(--o1)">📅 Días de la semana — Days of the week <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Haz clic en cada tarjeta para escuchar su pronunciación. En inglés, la semana empieza el <strong style="color:var(--tx)">domingo (Sunday)</strong>.</p>
+    <div class="grid7" id="v-days"></div>
+    <div class="tip" style="margin-top:12px">💡 Los días de la semana <strong>siempre se escriben con mayúscula</strong> en inglés: <em style="color:var(--o1)">Monday, Tuesday, Wednesday...</em></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle" style="color:var(--o2)">🗓️ Meses del año — Months of the year <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Los meses también se escriben con mayúscula en inglés. Haz clic para escuchar.</p>
+    <div class="grid4" id="v-months"></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle" style="color:var(--y1)">🌍 Estaciones del año — Seasons (Hemisferio Sur 🇨🇱) <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">¡Ojo! Las estaciones en Chile son <strong style="color:var(--tx)">opuestas</strong> a las del hemisferio norte. Aquí están adaptadas a como las viven ustedes. Haz clic para escuchar.</p>
+    <div class="season-grid">
+      <div class="sc sc-sp" onclick="spk('Spring')">
+        <div style="font-size:30px;margin-bottom:6px">🌸</div>
+        <div style="font-size:17px;font-weight:900;color:var(--o3)">Spring</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">Primavera</div>
+        <div style="font-size:10px;color:#554433;font-style:italic">/sprɪŋ/</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5">Meses: <strong style="color:var(--tx)">September, October, November</strong></div>
+        <button class="spkbtn sb3" style="margin-top:8px;font-size:11px" onclick="event.stopPropagation();spk('Spring. September, October, November.')">🔊</button>
+      </div>
+      <div class="sc sc-su" onclick="spk('Summer')">
+        <div style="font-size:30px;margin-bottom:6px">☀️</div>
+        <div style="font-size:17px;font-weight:900;color:var(--r1)">Summer</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">Verano</div>
+        <div style="font-size:10px;color:#554433;font-style:italic">/ˈsʌmər/</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5">Meses: <strong style="color:var(--tx)">December, January, February</strong></div>
+        <button class="spkbtn sb5" style="margin-top:8px;font-size:11px" onclick="event.stopPropagation();spk('Summer. December, January, February.')">🔊</button>
+      </div>
+      <div class="sc sc-au" onclick="spk('Fall, also called Autumn')">
+        <div style="font-size:30px;margin-bottom:6px">🍂</div>
+        <div style="font-size:17px;font-weight:900;color:var(--o1)">Fall / Autumn</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">Otoño</div>
+        <div style="font-size:10px;color:#554433;font-style:italic">/fɔːl/ · /ˈɔːtəm/</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5">Meses: <strong style="color:var(--tx)">March, April, May</strong></div>
+        <button class="spkbtn sb1" style="margin-top:8px;font-size:11px" onclick="event.stopPropagation();spk('Fall, also called Autumn. March, April, May.')">🔊</button>
+      </div>
+      <div class="sc sc-wi" onclick="spk('Winter')">
+        <div style="font-size:30px;margin-bottom:6px">❄️</div>
+        <div style="font-size:17px;font-weight:900;color:var(--y1)">Winter</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">Invierno</div>
+        <div style="font-size:10px;color:#554433;font-style:italic">/ˈwɪntər/</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5">Meses: <strong style="color:var(--tx)">June, July, August</strong></div>
+        <button class="spkbtn sb4" style="margin-top:8px;font-size:11px" onclick="event.stopPropagation();spk('Winter. June, July, August.')">🔊</button>
+      </div>
+    </div>
+    <div class="tip">💡 <strong>¡Dato clave!</strong> En inglés americano el otoño se dice <em style="color:var(--o1)">Fall</em>. En inglés británico se dice <em style="color:var(--o1)">Autumn</em>. ¡Las dos son correctas! En Chile el verano es en <strong style="color:var(--tx)">diciembre, enero y febrero</strong> — ¡al revés del hemisferio norte!</div>
+  </div>
+
+  <div class="card cao">
+    <div class="ctitle" style="color:var(--o1)">💬 Frases básicas — para todos <span class="lvl lv-all">para todos</span></div>
+    <div id="phrases-basic"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o3)">
+    <div class="ctitle" style="color:var(--o3)">💬 Frases más elaboradas <span class="lvl lv-adv">+ avanzado</span></div>
+    <div id="phrases-adv"></div>
+  </div>
+
+  <div class="flx"><button class="btn bco" onclick="show('listen')">Ir a Listening 🎧</button></div>
+</div>
+
+<div id="s-listen" class="sec">
+  <div class="sh shr">🎧 Listening — Comprensión Auditiva</div>
+  <p style="font-size:13px;color:var(--tx2);margin-bottom:14px;text-align:center">Escucha cada diálogo las veces que necesites. Luego responde las preguntas.</p>
+
+  <div class="dialog-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div style="font-size:14px;font-weight:900;color:var(--o1)">🎙️ Diálogo 1: ¿Qué día es hoy? <span class="lvl lv-all">para todos</span></div>
+      <button class="spkbtn sb1" onclick="spkL('d1')">🔊 Escuchar completo</button>
+    </div>
+    <div class="dline"><span class="dwho da">Papá</span><div>
+      <div class="dtxt">Hey! What day is today? <em>(¡Oye! ¿Qué día es hoy?)</em></div>
+      <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('Hey! What day is today?')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho db">Hijo</span><div>
+      <div class="dtxt">Today is Thursday. <em>(Hoy es jueves.)</em></div>
+      <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('Today is Thursday.')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho da">Papá</span><div>
+      <div class="dtxt">And what month is it? <em>(¿Y qué mes es?)</em></div>
+      <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('And what month is it?')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho db">Hijo</span><div>
+      <div class="dtxt">It's September! Spring is starting here in Chile. <em>(¡Es septiembre! La primavera está empezando aquí en Chile.)</em></div>
+      <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('It is September! Spring is starting here in Chile.')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho da">Papá</span><div>
+      <div class="dtxt">Oh right! Spring starts in September in the south. Not in March like in the north! <em>(¡Ah cierto! La primavera empieza en septiembre en el sur. ¡No en marzo como en el norte!)</em></div>
+      <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('Oh right! Spring starts in September in the south. Not in March like in the north!')">🔊</button>
+    </div></div>
+  </div>
+  <div class="card" style="border-color:var(--o1)">
+    <div class="ctitle" style="color:var(--o1);font-size:15px">❓ Preguntas — Diálogo 1 <span class="lvl lv-all">para todos</span></div>
+    <div id="l1q"></div>
+    <div class="flx"><button class="btn bco" onclick="chkL(1)">✅ Comprobar</button><button class="btn bcd" onclick="rstL(1)">🔄</button></div>
+    <div class="fb" id="l1fb"></div>
+  </div>
+
+  <div class="dialog-wrap" style="border-color:var(--o3)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div style="font-size:14px;font-weight:900;color:var(--o3)">🎙️ Diálogo 2: Planes y cumpleaños <span class="lvl lv-adv">+ avanzado</span></div>
+      <button class="spkbtn sb3" onclick="spkL('d2')">🔊 Escuchar completo</button>
+    </div>
+    <div class="dline"><span class="dwho da">Sofía</span><div>
+      <div class="dtxt">What are you doing this weekend? <em>(¿Qué vas a hacer este fin de semana?)</em></div>
+      <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('What are you doing this weekend?')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho db">Matías</span><div>
+      <div class="dtxt">On Saturday I'm going to the beach. Summer is almost here! <em>(El sábado voy a la playa. ¡El verano ya casi llega!)</em></div>
+      <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('On Saturday I am going to the beach. Summer is almost here!')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho da">Sofía</span><div>
+      <div class="dtxt">Nice! When exactly does summer start in Chile? <em>(¡Qué bueno! ¿Cuándo empieza exactamente el verano en Chile?)</em></div>
+      <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('Nice! When exactly does summer start in Chile?')">🔊</button>
+    </div></div>
+    <div class="dline"><span class="dwho db">Matías</span><div>
+      <div class="dtxt">In December! And my birthday is on December tenth, so it's the best month for me! <em>(¡En diciembre! Y mi cumpleaños es el diez de diciembre, ¡así que es el mejor mes para mí!)</em></div>
+      <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('In December! And my birthday is on December tenth, so it is the best month for me!')">🔊</button>
+    </div></div>
+  </div>
+  <div class="card" style="border-color:var(--o3)">
+    <div class="ctitle" style="color:var(--o3);font-size:15px">❓ Preguntas — Diálogo 2 <span class="lvl lv-adv">+ avanzado</span></div>
+    <div id="l2q"></div>
+    <div class="flx"><button class="btn bco3" onclick="chkL(2)">✅ Comprobar</button><button class="btn bcd" onclick="rstL(2)">🔄</button></div>
+    <div class="fb" id="l2fb"></div>
+  </div>
+
+  <div class="flx"><button class="btn bco" onclick="show('reading')">Ir a Reading 📖</button></div>
+</div>
+
+<div id="s-reading" class="sec">
+  <div class="sh shy">📖 Reading — Lectura y Comprensión</div>
+  <p style="font-size:13px;color:var(--tx2);margin-bottom:14px;text-align:center">Lee con calma. Haz clic en las palabras amarillas para escucharlas.</p>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div class="lbl">Texto — haz clic en 🔊 para escuchar todo</div>
+      <button class="spkbtn sb4" onclick="spkL('read1')">🔊 Escuchar texto</button>
+    </div>
+    <div class="rtxt" id="rtxt1"></div>
+  </div>
+  <div class="card cay">
+    <div class="ctitle" style="color:var(--y1);font-size:15px">❓ Preguntas de comprensión <span class="lvl lv-all">para todos</span></div>
+    <div id="rq1"></div>
+    <div class="flx"><button class="btn bcy" onclick="chkR()">✅ Comprobar</button><button class="btn bcd" onclick="rstR()">🔄</button></div>
+    <div class="fb" id="rfb"></div>
+  </div>
+  <div class="flx"><button class="btn bco" onclick="show('writing')">Ir a Writing ✍️</button></div>
+</div>
+
+<div id="s-writing" class="sec">
+  <div class="sh sho2">✍️ Writing — Práctica de Escritura</div>
+  <p style="font-size:13px;color:var(--tx2);margin-bottom:14px;text-align:center">Completa los ejercicios. Usa "Ver respuesta" para corregirte.</p>
+
+  <div class="card cao">
+    <div class="ctitle" style="color:var(--o1)">Ejercicio 1 — Completa los espacios <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Elige la palabra correcta del banco y completa cada oración.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px" id="w1bank"></div>
+    <div id="w1items"></div>
+    <div class="flx"><button class="btn bco" onclick="chkW1()">✅ Comprobar</button><button class="btn bcd" onclick="rstW1()">🔄 Reiniciar</button></div>
+    <div class="fb" id="w1fb"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o2)">
+    <div class="ctitle" style="color:var(--o2)">Ejercicio 2 — Traduce al inglés <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Escribe la traducción. Haz clic en "Ver respuesta" para escuchar y comparar.</p>
+    <div id="w2items"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o3)">
+    <div class="ctitle" style="color:var(--o3)">Ejercicio 3 — Ordena las palabras <span class="lvl lv-adv">+ avanzado</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Las palabras están revueltas. Escríbelas en el orden correcto.</p>
+    <div id="w3items"></div>
+  </div>
+
+  <div class="flx"><button class="btn bcg" onclick="show('tarea')">Ver Tarea 📋</button></div>
+</div>
+
+<div id="s-tarea" class="sec">
+  <div class="tarea-badge">📋 Tarea para casa</div>
+  <div class="sh shy2">Tarea — Para practicar en casa</div>
+  <p style="font-size:13px;color:var(--tx2);margin-bottom:16px;text-align:center">Dediquen unos 20 minutos. Todo el material está aquí, ¡no necesitan buscar nada extra!</p>
+
+  <div class="card" style="border-color:var(--o1)">
+    <div class="ctitle" style="color:var(--o1)">🎧 Tarea 1 — Listening <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Escucha el diálogo y responde las preguntas.</p>
+    <div class="dialog-wrap" style="border-color:var(--o1)">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:900;color:var(--o1)">🎙️ Diálogo: Mes favorito</div>
+        <button class="spkbtn sb1" onclick="spkL('td1')">🔊 Escuchar</button>
+      </div>
+      <div class="dline"><span class="dwho da">Valeria</span><div>
+        <div class="dtxt">What's your favorite month of the year? <em>(¿Cuál es tu mes favorito del año?)</em></div>
+        <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('What is your favorite month of the year?')">🔊</button>
+      </div></div>
+      <div class="dline"><span class="dwho db">Rodrigo</span><div>
+        <div class="dtxt">January! It's summer in Chile, so it's hot and we go on vacation. <em>(¡Enero! Es verano en Chile, así que hace calor y nos vamos de vacaciones.)</em></div>
+        <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('January! It is summer in Chile, so it is hot and we go on vacation.')">🔊</button>
+      </div></div>
+      <div class="dline"><span class="dwho da">Valeria</span><div>
+        <div class="dtxt">For me it's July. I love winter — I like staying home on cold Mondays! <em>(Para mí es julio. Me encanta el invierno — ¡me gusta quedarme en casa los lunes fríos!)</em></div>
+        <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('For me it is July. I love winter. I like staying home on cold Mondays!')">🔊</button>
+      </div></div>
+      <div class="dline"><span class="dwho db">Rodrigo</span><div>
+        <div class="dtxt">Ha! What day do you like the most? <em>(¡Ja! ¿Qué día te gusta más?)</em></div>
+        <button class="spkbtn sb5" style="margin-top:4px;font-size:11px" onclick="spk('Ha! What day do you like the most?')">🔊</button>
+      </div></div>
+      <div class="dline"><span class="dwho da">Valeria</span><div>
+        <div class="dtxt">Friday, of course! The weekend starts! <em>(¡El viernes, claro! ¡Empieza el fin de semana!)</em></div>
+        <button class="spkbtn sb1" style="margin-top:4px;font-size:11px" onclick="spk('Friday, of course! The weekend starts!')">🔊</button>
+      </div></div>
+    </div>
+    <div id="tl1q"></div>
+    <div class="flx"><button class="btn bco" onclick="chkTL()">✅ Comprobar</button><button class="btn bcd" onclick="rstTL()">🔄</button></div>
+    <div class="fb" id="tl1fb"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--y1)">
+    <div class="ctitle" style="color:var(--y1)">📖 Tarea 2 — Reading <span class="lvl lv-all">para todos</span></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button class="spkbtn sb4" onclick="spkL('tread1')">🔊 Escuchar texto</button>
+    </div>
+    <div class="rtxt" id="trtxt1"></div>
+    <div id="trq1" style="margin-top:12px"></div>
+    <div class="flx"><button class="btn bcy" onclick="chkTR()">✅ Comprobar</button><button class="btn bcd" onclick="rstTR()">🔄</button></div>
+    <div class="fb" id="trfb"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o2)">
+    <div class="ctitle" style="color:var(--o2)">✍️ Tarea 3 — Writing: traduce al inglés <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Escribe cada frase en inglés. Usa "Ver respuesta" para corregirte.</p>
+    <div id="tw1items"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o3)">
+    <div class="ctitle" style="color:var(--o3)">✍️ Tarea 4 — Completa los espacios <span class="lvl lv-all">para todos</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px">Elige la palabra del banco para completar cada oración.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px" id="tw2bank"></div>
+    <div id="tw2items"></div>
+    <div class="flx"><button class="btn bco3" onclick="chkTW2()">✅ Comprobar</button><button class="btn bcd" onclick="rstTW2()">🔄</button></div>
+    <div class="fb" id="tw2fb"></div>
+  </div>
+
+  <div class="card" style="border-color:var(--o1)">
+    <div class="ctitle" style="color:var(--o1)">🎉 ¡Clase y tarea completadas!</div>
+    <p style="font-size:14px;color:var(--tx2);line-height:1.7">¡Excelente trabajo, papá e hijo/a! Aprendieron los <strong style="color:var(--tx)">7 días</strong>, los <strong style="color:var(--tx)">12 meses</strong> y las <strong style="color:var(--tx)">4 estaciones</strong> en inglés — ¡adaptadas a Chile!</p>
+    <div style="font-size:19px;font-weight:900;color:var(--o1);margin-top:10px">"A little English every day goes a long way!" 🔥</div>
+    <div style="font-size:13px;color:var(--tx2);margin-top:3px">¡Un poco de inglés cada día hace una gran diferencia!</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const days=[
+  {en:'Sunday',es:'Domingo',ph:'ˈsʌndeɪ',em:'☀️',n:1,nc:'#ffcc00'},
+  {en:'Monday',es:'Lunes',ph:'ˈmʌndeɪ',em:'🌑',n:2,nc:'#ff6a00'},
+  {en:'Tuesday',es:'Martes',ph:'ˈtuːzdeɪ',em:'🔥',n:3,nc:'#ff2200'},
+  {en:'Wednesday',es:'Miércoles',ph:'ˈwɛnzdeɪ',em:'💧',n:4,nc:'#ff9500'},
+  {en:'Thursday',es:'Jueves',ph:'ˈθɜːrzdeɪ',em:'⚡',n:5,nc:'#ff4500'},
+  {en:'Friday',es:'Viernes',ph:'ˈfraɪdeɪ',em:'🎉',n:6,nc:'#ffe066'},
+  {en:'Saturday',es:'Sábado',ph:'ˈsætərdeɪ',em:'🌟',n:7,nc:'#ffcc00'},
+];
+const months=[
+  {en:'January',es:'Enero',ph:'ˈdʒænjuɛri',em:'☀️',n:1,season:'Summer'},
+  {en:'February',es:'Febrero',ph:'ˈfɛbruɛri',em:'🏖️',n:2,season:'Summer'},
+  {en:'March',es:'Marzo',ph:'mɑːrtʃ',em:'🍂',n:3,season:'Fall'},
+  {en:'April',es:'Abril',ph:'ˈeɪprəl',em:'🍁',n:4,season:'Fall'},
+  {en:'May',es:'Mayo',ph:'meɪ',em:'🌧️',n:5,season:'Fall'},
+  {en:'June',es:'Junio',ph:'dʒuːn',em:'❄️',n:6,season:'Winter'},
+  {en:'July',es:'Julio',ph:'dʒuˈlaɪ',em:'🧣',n:7,season:'Winter'},
+  {en:'August',es:'Agosto',ph:'ˈɔːɡəst',em:'☁️',n:8,season:'Winter'},
+  {en:'September',es:'Septiembre',ph:'sɛpˈtɛmbər',em:'🌸',n:9,season:'Spring'},
+  {en:'October',es:'Octubre',ph:'ɑːkˈtoʊbər',em:'🌿',n:10,season:'Spring'},
+  {en:'November',es:'Noviembre',ph:'noʊˈvɛmbər',em:'🌱',n:11,season:'Spring'},
+  {en:'December',es:'Diciembre',ph:'dɪˈsɛmbər',em:'🎆',n:12,season:'Summer'},
+];
+const phrasesBasic=[
+  {en:'Today is Monday.',es:'Hoy es lunes.'},
+  {en:'What day is today?',es:'¿Qué día es hoy?'},
+  {en:'What month is it?',es:'¿Qué mes es?'},
+  {en:'My favorite season is Summer.',es:'Mi estación favorita es el verano.'},
+  {en:'In Chile, summer is in January.',es:'En Chile, el verano es en enero.'},
+  {en:'The weekend is Saturday and Sunday.',es:'El fin de semana es sábado y domingo.'},
+];
+const phrasesAdv=[
+  {en:'My birthday is in March, on the fifth.',es:'Mi cumpleaños es en marzo, el cinco.'},
+  {en:"I don't like Mondays very much.",es:'No me gustan mucho los lunes.'},
+  {en:'Spring starts in September in the Southern Hemisphere.',es:'La primavera empieza en septiembre en el hemisferio sur.'},
+  {en:'What do you usually do on weekends?',es:'¿Qué sueles hacer los fines de semana?'},
+  {en:'We have school from Monday to Friday.',es:'Tenemos clases de lunes a viernes.'},
+];
+const audios={
+  d1:"Hey! What day is today? Today is Thursday. And what month is it? It is September! Spring is starting here in Chile. Oh right! Spring starts in September in the south. Not in March like in the north!",
+  d2:"What are you doing this weekend? On Saturday I am going to the beach. Summer is almost here! Nice! When exactly does summer start in Chile? In December! And my birthday is on December tenth, so it is the best month for me!",
+  read1:"My name is Camila. I am thirteen years old and I live in Santiago, Chile. I love the calendar because every month is special! My favorite day of the week is Friday, because the weekend starts. My least favorite is Monday. My birthday is in October, which is spring here in Chile. I love spring because the flowers bloom and it gets warmer. In summer, my family goes to the beach. Summer in Chile is in December, January, and February — the hottest months! In fall, which starts in March, the leaves change color. And in winter, June and July are cold and perfect for hot chocolate! I think it is fun to explain to people in the north that our seasons are the opposite of theirs!",
+  td1:"What is your favorite month of the year? January! It is summer in Chile, so it is hot and we go on vacation. For me it is July. I love winter. I like staying home on cold Mondays! Ha! What day do you like the most? Friday, of course! The weekend starts!",
+  tread1:"My name is Felipe. I live in Valparaíso, Chile, with my dad. We have a very fun weekly routine. On Mondays and Tuesdays we go to school and work. On Wednesdays, I have soccer practice after school. Thursdays are calm days. And Fridays are the best — school ends early and we watch a movie together. On Saturdays we go to the market. Sundays we rest. My dad's favorite month is February because it is hot and we go to the beach in summer. My favorite month is September because spring starts and everything is beautiful. My birthday is on September third, so it is extra special! In winter, July is very cold in Valparaíso, but we love it."
+};
+
+function spk(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.83;u.pitch=1;speechSynthesis.speak(u);}
+function spkL(k){spk(audios[k]||k);}
+
+function show(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const s=document.getElementById('s-'+id);if(s)s.classList.add('on');
+  const m={intro:0,vocab:1,listen:2,reading:3,writing:4,tarea:5};
+  const i=m[id];if(i!==undefined){const bs=document.querySelectorAll('.nb');if(bs[i])bs[i].classList.add('on');}
+  window.scrollTo(0,0);
+}
+
+function buildDays(){
+  const el=document.getElementById('v-days');el.innerHTML='';
+  days.forEach(d=>{
+    const c=document.createElement('div');c.className='vcard';c.style.borderColor=d.nc;
+    c.innerHTML=`<span class="vc-em">${d.em}</span><div class="vc-en" style="color:${d.nc}">${d.en}</div><div class="vc-es">${d.es}</div><div class="vc-ph">/${d.ph}/</div><span class="vc-num" style="background:${d.nc}22;color:${d.nc}">Día ${d.n}</span>`;
+    c.addEventListener('click',()=>spk(d.en));el.appendChild(c);
+  });
+}
+function buildMonths(){
+  const el=document.getElementById('v-months');el.innerHTML='';
+  const sColors={Summer:'#ff2200',Fall:'#ff6a00',Winter:'#ffcc00',Spring:'#ff9500'};
+  months.forEach(m=>{
+    const sc=sColors[m.season];
+    const c=document.createElement('div');c.className='vcard';c.style.borderColor=sc;
+    c.innerHTML=`<span class="vc-em">${m.em}</span><div class="vc-en" style="color:${sc}">${m.en}</div><div class="vc-es">${m.es}</div><div class="vc-ph">/${m.ph}/</div><span class="vc-num" style="background:${sc}22;color:${sc};font-size:10px">${m.season}</span>`;
+    c.addEventListener('click',()=>spk(m.en));el.appendChild(c);
+  });
+}
+function buildPhrases(){
+  const ids=['phrases-basic','phrases-adv'];const arrs=[phrasesBasic,phrasesAdv];
+  ids.forEach((id,idx)=>{
+    const el=document.getElementById(id);el.innerHTML='';
+    arrs[idx].forEach(p=>{
+      const r=document.createElement('div');r.className='phrase-row';
+      r.innerHTML=`<div class="pr-en">${p.en}</div><div class="pr-es">${p.es}</div><button class="spkbtn sb1" style="font-size:11px;padding:4px 9px">🔊</button>`;
+      r.querySelector('button').addEventListener('click',()=>spk(p.en));
+      el.appendChild(r);
+    });
+  });
+}
+
+const l1d={qs:[
+  {q:'¿Qué día es según el diálogo?',opts:['Monday','Tuesday','Thursday','Saturday'],ans:2},
+  {q:'¿En qué mes estamos?',opts:['August','September','October','November'],ans:1},
+  {q:'¿Qué estación empieza en Chile en septiembre?',opts:['Summer','Fall','Winter','Spring'],ans:3},
+]};
+const l2d={qs:[
+  {q:'¿Qué hará Matías el sábado?',opts:['Ir a la montaña','Quedarse en casa','Ir a la playa','Ir al colegio'],ans:2},
+  {q:'¿En qué mes empieza el verano en Chile?',opts:['March','June','December','September'],ans:2},
+  {q:'¿Cuándo es el cumpleaños de Matías?',opts:['November 10th','October 10th','December 10th','January 10th'],ans:2},
+]};
+const rdData={
+  text:`My name is <kw>Camila</kw>. I am thirteen years old and I live in <kw>Santiago</kw>, Chile. I love the calendar because every month is special!\n\nMy favorite day of the week is <kw>Friday</kw>, because the weekend starts. My least favorite is <kw>Monday</kw>. My birthday is in <kw>October</kw>, which is <kw>spring</kw> here in Chile. I love spring because the flowers bloom and it gets warmer.\n\nIn <kw>summer</kw>, my family goes to the beach. Summer in Chile is in <kw>December</kw>, January, and February — the hottest months! In <kw>fall</kw>, which starts in <kw>March</kw>, the leaves change color. And in <kw>winter</kw>, <kw>June</kw> and July are cold and perfect for hot chocolate!\n\nI think it is fun to explain to people in the north that our seasons are the opposite of theirs!`,
+  qs:[
+    {q:'¿Cuál es el día favorito de Camila?',opts:['Monday','Wednesday','Saturday','Friday'],ans:3},
+    {q:'¿En qué mes es el cumpleaños de Camila?',opts:['September','October','November','December'],ans:1},
+    {q:'¿Qué estación es en diciembre en Chile?',opts:['Winter','Fall','Summer','Spring'],ans:2},
+    {q:'¿En qué mes empieza el otoño en Chile?',opts:['September','June','March','October'],ans:2},
+  ]
+};
+const w1bank=['Winter','September','Monday','January','Friday','Fall'];
+const w1items=[
+  {bef:'In Chile,',aft:'starts in December.',ans:'Summer'},
+  {bef:'Spring in Chile begins in',aft:'.',ans:'September'},
+  {bef:'The work and school week starts on',aft:'.',ans:'Monday'},
+  {bef:'My favorite day is',aft:'because the weekend is near!',ans:'Friday'},
+  {bef:'June, July, and August are the months of',aft:'in Chile.',ans:'Winter'},
+  {bef:'March, April and May are the months of',aft:'in Chile.',ans:'Fall'},
+];
+const w1bankFull=[...w1bank,'Summer'];
+const w2items=[
+  {es:'Hoy es miércoles.',ans:'Today is Wednesday.',hint:'Today is Wednesday.'},
+  {es:'Mi estación favorita es el invierno.',ans:'My favorite season is Winter.',hint:'My favorite season is Winter.'},
+  {es:'En Chile el verano es en enero.',ans:'In Chile, summer is in January.',hint:'In Chile, summer is in January.'},
+  {es:'¿Cuál es tu día favorito de la semana?',ans:'What is your favorite day of the week?',hint:'What is your favorite day of the week?'},
+];
+const w3items=[
+  {words:['favorite','is','My','Fall.','season'],ans:'My favorite season is Fall.'},
+  {words:['October','birthday','is','Her','in.'],ans:'Her birthday is in October.'},
+  {words:['school','Monday','We','on','have.'],ans:'We have school on Monday.'},
+  {words:['month','is','the','December','twelfth.'],ans:'December is the twelfth month.'},
+];
+
+function buildListenQs(data,prefix){
+  const c=document.getElementById(prefix+'q');c.innerHTML='';
+  data.qs.forEach((q,qi)=>{
+    const b=document.createElement('div');b.className='qbox';
+    b.innerHTML=`<div class="qnum">Pregunta ${qi+1}</div><div class="qtxt">${q.q}</div><div class="opts" id="${prefix}o${qi}"></div>`;
+    const o=b.querySelector(`#${prefix}o${qi}`);
+    q.opts.forEach((op,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=op;
+      btn.addEventListener('click',function(){
+        document.querySelectorAll(`#${prefix}o${qi} .opt`).forEach(x=>{x.classList.remove('ok','no');x.disabled=false;});
+        this.classList.add(oi===q.ans?'ok':'no');
+        document.querySelectorAll(`#${prefix}o${qi} .opt`).forEach(x=>x.disabled=true);
+        if(oi===q.ans)spk(q.opts[q.ans]);
+      });
+      o.appendChild(btn);
+    });
+    c.appendChild(b);
+  });
+}
+function chkL(n){
+  const data=n===1?l1d:l2d;const p='l'+n;let sc=0;
+  data.qs.forEach((_,qi)=>{if(document.querySelector(`#${p}o${qi} .ok`))sc++;});
+  const fb=document.getElementById(p+'fb');
+  fb.textContent=sc===data.qs.length?'✅ ¡Perfecto! Todas correctas.':'⚠️ '+sc+' de '+data.qs.length+' correctas. Revisa las marcadas en rojo.';
+  fb.className='fb '+(sc===data.qs.length?'ok':'no')+' on';
+}
+function rstL(n){const data=n===1?l1d:l2d;const p='l'+n;data.qs.forEach((_,qi)=>{document.querySelectorAll(`#${p}o${qi} .opt`).forEach(b=>{b.classList.remove('ok','no');b.disabled=false;});});document.getElementById(p+'fb').className='fb';}
+
+function buildReading(){
+  const el=document.getElementById('rtxt1');
+  el.innerHTML=rdData.text.replace(/\n/g,'<br><br>').replace(/<kw>(.*?)<\/kw>/g,(_,w)=>`<span class="kw" onclick="spk('${w}')">${w}</span>`);
+  const qc=document.getElementById('rq1');qc.innerHTML='';
+  rdData.qs.forEach((q,qi)=>{
+    const b=document.createElement('div');b.className='qbox';
+    b.innerHTML=`<div class="qnum">Pregunta ${qi+1}</div><div class="qtxt">${q.q}</div><div class="opts" id="rqo${qi}"></div>`;
+    q.opts.forEach((op,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=op;
+      btn.addEventListener('click',function(){
+        document.querySelectorAll(`#rqo${qi} .opt`).forEach(x=>{x.classList.remove('ok','no');x.disabled=false;});
+        this.classList.add(oi===q.ans?'ok':'no');
+        document.querySelectorAll(`#rqo${qi} .opt`).forEach(x=>x.disabled=true);
+        if(oi===q.ans)spk(q.opts[q.ans]);
+      });
+      b.querySelector(`#rqo${qi}`).appendChild(btn);
+    });
+    qc.appendChild(b);
+  });
+}
+function chkR(){let sc=0;rdData.qs.forEach((_,qi)=>{if(document.querySelector(`#rqo${qi} .ok`))sc++;});const fb=document.getElementById('rfb');fb.textContent=sc===rdData.qs.length?'✅ ¡Excelente!':'⚠️ '+sc+' de '+rdData.qs.length+' correctas.';fb.className='fb '+(sc===rdData.qs.length?'ok':'no')+' on';}
+function rstR(){rdData.qs.forEach((_,qi)=>{document.querySelectorAll(`#rqo${qi} .opt`).forEach(b=>{b.classList.remove('ok','no');b.disabled=false;});});document.getElementById('rfb').className='fb';}
+
+function buildWriting(){
+  const bk=document.getElementById('w1bank');bk.innerHTML='';
+  w1bankFull.forEach(w=>{const s=document.createElement('span');s.style.cssText='background:rgba(255,106,0,.12);border:1px solid var(--o1);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:900;color:var(--o1);cursor:pointer';s.textContent=w;s.addEventListener('click',()=>spk(w));bk.appendChild(s);});
+  const c1=document.getElementById('w1items');c1.innerHTML='';
+  w1items.forEach((item,i)=>{
+    const d=document.createElement('div');d.style.marginBottom='10px';
+    d.innerHTML=`<div style="font-size:14px;color:var(--tx);margin-bottom:5px"><span style="color:var(--tx2)">${i+1}.</span> ${item.bef} <input type="text" id="w1i${i}" data-ans="${item.ans}" placeholder="______" style="background:var(--bg3);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-size:14px;color:var(--o1);width:130px;outline:none;font-weight:900"> ${item.aft}</div>`;
+    c1.appendChild(d);
+  });
+  const c2=document.getElementById('w2items');c2.innerHTML='';
+  w2items.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='card';d.style.cssText='background:var(--bg3);margin-bottom:10px';
+    d.innerHTML=`<div class="lbl" style="margin-bottom:5px">Frase ${i+1}:</div><div style="font-size:15px;font-weight:900;color:var(--y1);margin-bottom:10px">${item.es}</div><textarea class="winput" rows="2" placeholder="Escribe en inglés..."></textarea><div style="margin-top:8px;display:flex;gap:8px"><button class="spkbtn sb1" onclick="toggleAns('w2a${i}','${item.hint}')">👁️ Ver respuesta</button></div><div id="w2a${i}" style="display:none;margin-top:8px;background:rgba(255,106,0,.1);border:1px solid var(--o1);border-radius:8px;padding:10px;font-size:14px;color:var(--o1)">✅ ${item.hint} <button class="spkbtn sb1" style="margin-left:8px;font-size:11px" onclick="spk('${item.hint}')">🔊</button></div>`;
+    c2.appendChild(d);
+  });
+  const c3=document.getElementById('w3items');c3.innerHTML='';
+  w3items.forEach((item,i)=>{
+    const sh=[...item.words].sort(()=>Math.random()-.5);
+    const d=document.createElement('div');d.className='card';d.style.cssText='background:var(--bg3);margin-bottom:10px';
+    d.innerHTML=`<div class="lbl" style="margin-bottom:6px">Oración ${i+1} — ordena:</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${sh.map(w=>`<span style="background:var(--bg2);border:1px solid var(--o3);border-radius:6px;padding:4px 9px;font-size:13px;font-weight:900;color:var(--o3)">${w}</span>`).join('')}</div><textarea class="winput" rows="2" placeholder="Escribe la oración..."></textarea><div style="margin-top:8px;display:flex;gap:8px"><button class="spkbtn sb1" onclick="toggleAns('w3a${i}','${item.ans}')">👁️ Ver respuesta</button></div><div id="w3a${i}" style="display:none;margin-top:8px;background:rgba(255,106,0,.1);border:1px solid var(--o1);border-radius:8px;padding:10px;font-size:14px;color:var(--o1)">✅ ${item.ans} <button class="spkbtn sb1" style="margin-left:8px;font-size:11px" onclick="spk('${item.ans}')">🔊</button></div>`;
+    c3.appendChild(d);
+  });
+}
+function toggleAns(id,txt){const el=document.getElementById(id);if(el){el.style.display=el.style.display==='none'?'block':'none';if(el.style.display==='block')spk(txt);}}
+function chkW1(){let sc=0;w1items.forEach((_,i)=>{const inp=document.getElementById('w1i'+i);const v=(inp.value||'').trim().toLowerCase();const ok=v===inp.dataset.ans.toLowerCase();inp.style.borderColor=ok?'#44ff88':'var(--r1)';inp.style.color=ok?'#44ff88':'var(--r1)';if(ok)sc++;});const fb=document.getElementById('w1fb');fb.textContent=sc===w1items.length?'✅ ¡Perfecto!':'⚠️ '+sc+' de '+w1items.length+' correctas.';fb.className='fb '+(sc===w1items.length?'ok':'no')+' on';}
+function rstW1(){w1items.forEach((_,i)=>{const inp=document.getElementById('w1i'+i);inp.value='';inp.style.borderColor='var(--bd)';inp.style.color='var(--o1)';});document.getElementById('w1fb').className='fb';}
+
+const tl1d={qs:[
+  {q:'¿Cuál es el mes favorito de Rodrigo?',opts:['July','February','January','December'],ans:2},
+  {q:'¿Por qué le gusta julio a Valeria?',opts:['Por el calor','Porque es verano','Es invierno y se queda en casa','Por las flores'],ans:2},
+  {q:'¿Cuál es el día favorito de Valeria?',opts:['Monday','Wednesday','Sunday','Friday'],ans:3},
+]};
+const trData={
+  text:`My name is <kw>Felipe</kw>. I live in <kw>Valparaíso</kw>, Chile, with my dad. We have a very fun weekly routine. On <kw>Mondays</kw> and <kw>Tuesdays</kw> we go to school and work. On <kw>Wednesdays</kw>, I have soccer practice after school. <kw>Thursdays</kw> are calm days. And <kw>Fridays</kw> are the best — school ends early and we watch a movie together.\n\nOn <kw>Saturdays</kw> we go to the market. <kw>Sundays</kw> we rest. My dad's favorite month is <kw>February</kw> because it is hot and we go to the beach in <kw>summer</kw>. My favorite month is <kw>September</kw> because <kw>spring</kw> starts and everything is beautiful. My birthday is on September third, so it is extra special! In <kw>winter</kw>, <kw>July</kw> is very cold in Valparaíso, but we love it.`,
+  qs:[
+    {q:'¿Cuándo tienen práctica de fútbol Felipe?',opts:['Lunes','Martes','Miércoles','Jueves'],ans:2},
+    {q:'¿Por qué le gusta febrero al papá de Felipe?',opts:['Hace frío','Empieza el otoño','Es verano y van a la playa','Hay clases'],ans:2},
+    {q:'¿En qué mes es el cumpleaños de Felipe?',opts:['October','August','November','September'],ans:3},
+    {q:'¿Qué estación es en julio en Chile?',opts:['Spring','Summer','Fall','Winter'],ans:3},
+  ]
+};
+const tw1data=[
+  {es:'Hoy es martes.',ans:'Today is Tuesday.',hint:'Today is Tuesday.'},
+  {es:'En Chile, la primavera empieza en septiembre.',ans:'In Chile, spring starts in September.',hint:'In Chile, spring starts in September.'},
+  {es:'Mi día favorito es el viernes.',ans:'My favorite day is Friday.',hint:'My favorite day is Friday.'},
+  {es:'El invierno en Chile es en junio, julio y agosto.',ans:'Winter in Chile is in June, July and August.',hint:'Winter in Chile is in June, July and August.'},
+];
+const tw2bankArr=['December','Saturday','Spring','October','Winter','August'];
+const tw2items=[
+  {bef:'In Chile, summer starts in',aft:'.',ans:'December'},
+  {bef:'Fall in Chile begins in March and includes April and',aft:'.',ans:'May'},
+  {bef:'My favorite day is',aft:'because I rest all day.',ans:'Sunday'},
+  {bef:'In Chile,',aft:'starts in September.',ans:'Spring'},
+];
+const tw2bankFull=[...tw2bankArr,'May','Sunday'];
+
+function buildTarea(){
+  buildListenQs(tl1d,'tl1');
+  const tel=document.getElementById('trtxt1');
+  tel.innerHTML=trData.text.replace(/\n/g,'<br><br>').replace(/<kw>(.*?)<\/kw>/g,(_,w)=>`<span class="kw" onclick="spk('${w}')">${w}</span>`);
+  const tqc=document.getElementById('trq1');tqc.innerHTML='';
+  trData.qs.forEach((q,qi)=>{
+    const b=document.createElement('div');b.className='qbox';
+    b.innerHTML=`<div class="qnum">Pregunta ${qi+1}</div><div class="qtxt">${q.q}</div><div class="opts" id="trqo${qi}"></div>`;
+    q.opts.forEach((op,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=op;
+      btn.addEventListener('click',function(){
+        document.querySelectorAll(`#trqo${qi} .opt`).forEach(x=>{x.classList.remove('ok','no');x.disabled=false;});
+        this.classList.add(oi===q.ans?'ok':'no');
+        document.querySelectorAll(`#trqo${qi} .opt`).forEach(x=>x.disabled=true);
+        if(oi===q.ans)spk(q.opts[q.ans]);
+      });
+      b.querySelector(`#trqo${qi}`).appendChild(btn);
+    });
+    tqc.appendChild(b);
+  });
+  const tw1c=document.getElementById('tw1items');tw1c.innerHTML='';
+  tw1data.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='card';d.style.cssText='background:var(--bg3);margin-bottom:10px';
+    d.innerHTML=`<div class="lbl" style="margin-bottom:5px">Frase ${i+1}:</div><div style="font-size:15px;font-weight:900;color:var(--y1);margin-bottom:10px">${item.es}</div><textarea class="winput" rows="2" placeholder="Escribe en inglés..."></textarea><div style="margin-top:8px;display:flex;gap:8px"><button class="spkbtn sb1" onclick="toggleAns('tw1a${i}','${item.hint}')">👁️ Ver respuesta</button></div><div id="tw1a${i}" style="display:none;margin-top:8px;background:rgba(255,106,0,.1);border:1px solid var(--o1);border-radius:8px;padding:10px;font-size:14px;color:var(--o1)">✅ ${item.hint} <button class="spkbtn sb1" style="margin-left:8px;font-size:11px" onclick="spk('${item.hint}')">🔊</button></div>`;
+    tw1c.appendChild(d);
+  });
+  const bk=document.getElementById('tw2bank');bk.innerHTML='';
+  tw2bankFull.forEach(w=>{const s=document.createElement('span');s.style.cssText='background:rgba(255,149,0,.12);border:1px solid var(--o3);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:900;color:var(--o3);cursor:pointer';s.textContent=w;s.addEventListener('click',()=>spk(w));bk.appendChild(s);});
+  const tw2c=document.getElementById('tw2items');tw2c.innerHTML='';
+  tw2items.forEach((item,i)=>{
+    const d=document.createElement('div');d.style.marginBottom='10px';
+    d.innerHTML=`<div style="font-size:14px;color:var(--tx);margin-bottom:5px"><span style="color:var(--tx2)">${i+1}.</span> ${item.bef} <input type="text" id="tw2i${i}" data-ans="${item.ans}" placeholder="______" style="background:var(--bg3);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-size:14px;color:var(--o3);width:120px;outline:none;font-weight:900"> ${item.aft}</div>`;
+    tw2c.appendChild(d);
+  });
+}
+function chkTL(){let sc=0;tl1d.qs.forEach((_,qi)=>{if(document.querySelector(`#tl1o${qi} .ok`))sc++;});const fb=document.getElementById('tl1fb');fb.textContent=sc===tl1d.qs.length?'✅ ¡Perfecto!':'⚠️ '+sc+' de '+tl1d.qs.length+' correctas.';fb.className='fb '+(sc===tl1d.qs.length?'ok':'no')+' on';}
+function rstTL(){tl1d.qs.forEach((_,qi)=>{document.querySelectorAll(`#tl1o${qi} .opt`).forEach(b=>{b.classList.remove('ok','no');b.disabled=false;});});document.getElementById('tl1fb').className='fb';}
+function chkTR(){let sc=0;trData.qs.forEach((_,qi)=>{if(document.querySelector(`#trqo${qi} .ok`))sc++;});const fb=document.getElementById('trfb');fb.textContent=sc===trData.qs.length?'✅ ¡Perfecto!':'⚠️ '+sc+' de '+trData.qs.length+' correctas.';fb.className='fb '+(sc===trData.qs.length?'ok':'no')+' on';}
+function rstTR(){trData.qs.forEach((_,qi)=>{document.querySelectorAll(`#trqo${qi} .opt`).forEach(b=>{b.classList.remove('ok','no');b.disabled=false;});});document.getElementById('trfb').className='fb';}
+function chkTW2(){let sc=0;tw2items.forEach((_,i)=>{const inp=document.getElementById('tw2i'+i);const v=(inp.value||'').trim().toLowerCase();const ok=v===inp.dataset.ans.toLowerCase();inp.style.borderColor=ok?'#44ff88':'var(--r1)';inp.style.color=ok?'#44ff88':'var(--r1)';if(ok)sc++;});const fb=document.getElementById('tw2fb');fb.textContent=sc===tw2items.length?'✅ ¡Todas correctas!':'⚠️ '+sc+' de '+tw2items.length+' correctas.';fb.className='fb '+(sc===tw2items.length?'ok':'no')+' on';}
+function rstTW2(){tw2items.forEach((_,i)=>{const inp=document.getElementById('tw2i'+i);inp.value='';inp.style.borderColor='var(--bd)';inp.style.color='var(--o3)';});document.getElementById('tw2fb').className='fb';}
+
+window.addEventListener('load',()=>{buildDays();buildMonths();buildPhrases();buildListenQs(l1d,'l1');buildListenQs(l2d,'l2');buildReading();buildWriting();buildTarea();});
+</script>
